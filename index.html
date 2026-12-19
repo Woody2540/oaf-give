@@ -44,7 +44,6 @@
         <ul>
           <li>Funds training, recovery tools, and ongoing support</li>
           <li>Cancel any time</li>
-          <li>Monthly supporters get an OAF shirt after their third month</li>
         </ul>
         <a class="btn" href="https://buy.stripe.com/00w14neyWciH3I9btWbEA0n">Give $25 a month</a>
         <a class="btn btn--ghost" href="https://donate.stripe.com/28EfZhcqO1E3emN0PibEA0o">Make a one-time gift</a>
@@ -55,10 +54,16 @@
 
   <section>
     <div class="wrap">
-      <div class="section-head">
-        <p class="eyebrow" style="color:var(--navy)">What we do</p>
-        <h2>There is no easy button here</h2>
-        <p>Leaving the military, or balancing the demands of a first responder career, comes with its own set of challenges. We take a disciplined, whole-person approach built on four pillars.</p>
+      <div class="intro">
+        <div class="section-head">
+          <p class="eyebrow" style="color:var(--navy)">What we do</p>
+          <h2>There is no easy button here</h2>
+          <p>Leaving the military, or balancing the demands of a first responder career, comes with its own set of challenges. We take a disciplined, whole-person approach built on four pillars.</p>
+          <p>Hear it in our own words.</p>
+        </div>
+        <div class="short short--solo">
+          <iframe src="https://www.youtube-nocookie.com/embed/PhXTqzvwx10?rel=0&amp;playsinline=1&amp;modestbranding=1" title="Why Operation Antifragile exists" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe>
+        </div>
       </div>
       <div class="pillars">
         <div class="pillar">
@@ -96,6 +101,38 @@
     </div>
   </section>
 
+  <section class="stories">
+    <div class="wrap">
+      <div class="section-head section-head--center">
+        <p class="eyebrow" style="color:var(--navy)">See it in action</p>
+        <h2>The mission, up close</h2>
+        <p>Real members, real training, real care packages. This is where your gift goes.</p>
+      </div>
+
+      <div class="reel" id="reel" aria-roledescription="carousel" aria-label="Operation Antifragile videos">
+        <button class="reel__arrow reel__arrow--prev" type="button" aria-label="Previous video">&#8249;</button>
+        <div class="reel__stage">
+          <figure class="reel__slide" data-id="VpzT82-HQIs">
+            <div class="short"><iframe src="https://www.youtube-nocookie.com/embed/VpzT82-HQIs?rel=0&amp;playsinline=1&amp;modestbranding=1&amp;enablejsapi=1" title="Operation Antifragile retreat testimony" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+            <figcaption>Retreat testimony</figcaption>
+          </figure>
+          <figure class="reel__slide" data-id="VbIr2wLDp3w">
+            <div class="short"><iframe src="https://www.youtube-nocookie.com/embed/VbIr2wLDp3w?rel=0&amp;playsinline=1&amp;modestbranding=1&amp;enablejsapi=1" title="Ted Hartwell getting his reps in" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+            <figcaption>Ted getting his reps in</figcaption>
+          </figure>
+          <figure class="reel__slide" data-id="Fyd4859hs-E">
+            <div class="short"><iframe src="https://www.youtube-nocookie.com/embed/Fyd4859hs-E?rel=0&amp;playsinline=1&amp;modestbranding=1&amp;enablejsapi=1" title="Care package in action" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+            <figcaption>A care package in action</figcaption>
+          </figure>
+        </div>
+        <button class="reel__arrow reel__arrow--next" type="button" aria-label="Next video">&#8250;</button>
+        <div class="reel__dots" role="tablist" aria-label="Choose a video"></div>
+      </div>
+
+      <p class="more-link"><a href="https://www.youtube.com/@OperationAntifragileTraining" target="_blank" rel="noopener">More videos on YouTube</a></p>
+    </div>
+  </section>
+
   <section class="cta">
     <div class="wrap">
       <h2>Be part of the mission</h2>
@@ -112,6 +149,83 @@
     <p><a href="https://www.operationantifragile.com/privacy-policy/">Privacy Policy</a> &middot; <a href="https://www.operationantifragile.com/">operationantifragile.com</a></p>
   </div>
 </footer>
+
+<script>
+(function () {
+  var reel = document.getElementById('reel');
+  if (!reel) return;
+  var slides = Array.prototype.slice.call(reel.querySelectorAll('.reel__slide'));
+  var dotsWrap = reel.querySelector('.reel__dots');
+  var n = slides.length;
+  var cur = 0;
+
+  var dots = slides.map(function (s, i) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'reel__dot';
+    b.setAttribute('role', 'tab');
+    b.setAttribute('aria-label', 'Video ' + (i + 1) + ' of ' + n);
+    b.addEventListener('click', function () { go(i); });
+    dotsWrap.appendChild(b);
+    return b;
+  });
+
+  function pauseAll() {
+    slides.forEach(function (s) {
+      var f = s.querySelector('iframe');
+      if (f && f.contentWindow) {
+        f.contentWindow.postMessage('{"event":"command","func":"pauseVideo","args":""}', '*');
+      }
+    });
+  }
+
+  function render() {
+    slides.forEach(function (s, i) {
+      var d = ((i - cur) % n + n) % n;
+      if (d > n / 2) d -= n;
+      s.setAttribute('data-pos', String(Math.max(-2, Math.min(2, d))));
+      s.setAttribute('aria-hidden', d === 0 ? 'false' : 'true');
+    });
+    dots.forEach(function (b, i) { b.setAttribute('aria-selected', i === cur ? 'true' : 'false'); });
+  }
+
+  function go(i) {
+    var next = ((i % n) + n) % n;
+    if (next === cur) return;
+    pauseAll();
+    cur = next;
+    render();
+  }
+
+  reel.querySelector('.reel__arrow--prev').addEventListener('click', function () { go(cur - 1); });
+  reel.querySelector('.reel__arrow--next').addEventListener('click', function () { go(cur + 1); });
+
+  slides.forEach(function (s, i) {
+    var shield = document.createElement('button');
+    shield.type = 'button';
+    shield.className = 'reel__shield';
+    shield.setAttribute('aria-label', 'Show ' + (s.querySelector('figcaption') || {}).textContent);
+    shield.addEventListener('click', function () { go(i); });
+    s.appendChild(shield);
+  });
+
+  reel.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowLeft') { go(cur - 1); }
+    if (e.key === 'ArrowRight') { go(cur + 1); }
+  });
+
+  var x0 = null;
+  reel.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+  reel.addEventListener('touchend', function (e) {
+    if (x0 === null) return;
+    var dx = e.changedTouches[0].clientX - x0;
+    if (Math.abs(dx) > 40) { go(cur + (dx < 0 ? 1 : -1)); }
+    x0 = null;
+  });
+
+  render();
+})();
+</script>
 
 </body>
 </html>

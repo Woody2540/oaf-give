@@ -232,7 +232,145 @@ footer p { margin: 0 0 0.4rem; }
 .thanks .follow { margin-top: 2rem; font-size: 0.95rem; }
 
 
+/* Vertical video embeds (YouTube Shorts are 9:16) */
+.short {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  background: #000;
+  overflow: hidden;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28);
+}
+.short iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.short--solo {
+  width: 100%;
+  max-width: 300px;
+  border-top: 4px solid var(--gold);
+}
+
+/* What we do: text beside the who-we-are video */
+.intro {
+  display: grid;
+  grid-template-columns: 1fr 300px;
+  gap: 3rem;
+  align-items: center;
+  margin-bottom: 2.5rem;
+}
+.intro .section-head { margin-bottom: 0; }
+
+/* Video carousel: one centered, neighbors peeking */
+.stories { background: var(--paper); }
+.section-head--center { text-align: center; margin-inline: auto; }
+.reel {
+  --card: min(300px, 64vw);
+  position: relative;
+  max-width: 980px;
+  margin: 0 auto;
+  outline: none;
+}
+.reel__stage {
+  position: relative;
+  height: calc(var(--card) * 16 / 9 + 3rem);
+  overflow: hidden;
+}
+.reel__slide {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: var(--card);
+  margin: 0;
+  transition: transform 320ms ease, opacity 320ms ease, filter 320ms ease;
+  transform: translateX(-50%) scale(0.7);
+  opacity: 0;
+  pointer-events: none;
+}
+.reel__slide figcaption {
+  text-align: center;
+  font-weight: 600;
+  font-size: 0.95rem;
+  margin-top: 0.75rem;
+  color: var(--ink);
+}
+.reel__slide[data-pos="0"] {
+  transform: translateX(-50%) scale(1);
+  opacity: 1;
+  z-index: 3;
+  pointer-events: auto;
+}
+.reel__slide[data-pos="0"] .short { border-top: 4px solid var(--gold); }
+.reel__slide[data-pos="-1"],
+.reel__slide[data-pos="1"] {
+  opacity: 0.45;
+  filter: grayscale(0.4);
+  z-index: 2;
+  pointer-events: auto;
+}
+.reel__slide[data-pos="-1"] { transform: translateX(calc(-50% - var(--card) * 0.95)) scale(0.82); }
+.reel__slide[data-pos="1"]  { transform: translateX(calc(-50% + var(--card) * 0.95)) scale(0.82); }
+.reel__slide[data-pos="-1"] figcaption,
+.reel__slide[data-pos="1"] figcaption { visibility: hidden; }
+
+/* Side cards: a click target that moves the carousel instead of playing */
+.reel__shield {
+  position: absolute;
+  inset: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  display: none;
+}
+.reel__slide[data-pos="-1"] .reel__shield,
+.reel__slide[data-pos="1"] .reel__shield { display: block; }
+
+.reel__arrow {
+  position: absolute;
+  top: calc(var(--card) * 16 / 9 / 2);
+  transform: translateY(-50%);
+  z-index: 5;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  border: 0;
+  background: #000;
+  color: var(--gold);
+  font-size: 2rem;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+  transition: background 180ms ease, color 180ms ease;
+}
+.reel__arrow:hover { background: var(--gold); color: #000; }
+.reel__arrow--prev { left: calc(50% - var(--card) / 2 - 1.5rem); }
+.reel__arrow--next { right: calc(50% - var(--card) / 2 - 1.5rem); }
+
+.reel__dots {
+  display: flex;
+  justify-content: center;
+  gap: 0.6rem;
+  margin-top: 0.5rem;
+}
+.reel__dot {
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 50%;
+  border: 2px solid var(--ink-strong);
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+}
+.reel__dot[aria-selected="true"] { background: var(--gold); border-color: var(--gold); }
+
+.more-link { text-align: center; margin-top: 1.5rem; font-weight: 600; }
+
 @media (max-width: 860px) {
+  .intro { grid-template-columns: 1fr; }
+  .short--solo { margin-inline: auto; }
   .hero .wrap, .split { grid-template-columns: 1fr; gap: 2rem; }
   .pillars { grid-template-columns: 1fr 1fr; }
 }
