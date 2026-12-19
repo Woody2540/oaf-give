@@ -110,6 +110,11 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--gold); outline-
   font-weight: 600;
   color: var(--ink);
 }
+.give .per-day {
+  font-size: 0.875rem;
+  color: #6b6a64;
+  margin: 0;
+}
 .give ul {
   list-style: none;
   padding: 0;
