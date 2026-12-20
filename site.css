@@ -135,6 +135,44 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--gold); outline-
   height: 0.6rem;
   background: var(--gold);
 }
+/* Frequency toggle and amount picker */
+.freq {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin: 1rem 0 0.9rem;
+  border: 2px solid var(--ink-strong);
+}
+.freq__opt {
+  font-family: var(--font-heading);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-size: 0.85rem;
+  padding: 0.6rem 0.5rem;
+  background: transparent;
+  color: var(--ink-strong);
+  border: 0;
+  cursor: pointer;
+}
+.freq__opt[aria-pressed="true"] { background: var(--ink-strong); color: #fff; }
+.amounts {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.5rem;
+}
+.amount {
+  font-family: var(--font-heading);
+  font-size: 1.05rem;
+  padding: 0.6rem 0;
+  background: #fff;
+  color: var(--ink-strong);
+  border: 2px solid var(--line);
+  cursor: pointer;
+  transition: border-color 150ms ease, background 150ms ease;
+}
+.amount:hover { border-color: var(--ink-strong); }
+.amount[aria-pressed="true"] { background: var(--gold); border-color: var(--gold); color: #000; }
+.freq__opt:focus-visible, .amount:focus-visible { outline: 3px solid var(--navy); outline-offset: 2px; }
+.give [hidden] { display: none !important; }
 .btn {
   display: block;
   width: 100%;

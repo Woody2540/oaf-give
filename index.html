@@ -37,17 +37,41 @@
         <p class="lead">Operation Antifragile helps veterans and first responders build strength, resilience, and purpose after years of serving everyone else. Your gift helps cover the cost for those who need support.</p>
       </div>
 
-      <aside class="give" aria-labelledby="give-title">
+      <aside class="give" id="give" aria-labelledby="give-title">
         <h2 id="give-title">Give monthly</h2>
         <p style="margin:0">Steady support lets us say yes to the next person who asks for help.</p>
-        <p class="price">$25 <small>/ month</small></p>
-        <p class="per-day">Less than $1 a day</p>
-        <ul>
-          <li>Funds training, recovery tools, and ongoing support</li>
-          <li>Cancel any time</li>
-        </ul>
-        <a class="btn" href="https://buy.stripe.com/00w14neyWciH3I9btWbEA0n">Give $25 a month</a>
-        <a class="btn btn--ghost" href="https://donate.stripe.com/28EfZhcqO1E3emN0PibEA0o">Make a one-time gift</a>
+
+        <div class="freq" role="group" aria-label="Gift frequency">
+          <button type="button" class="freq__opt" data-freq="monthly" aria-pressed="true">Monthly</button>
+          <button type="button" class="freq__opt" data-freq="once" aria-pressed="false">One-time</button>
+        </div>
+
+        <div class="give__monthly" data-panel="monthly">
+          <div class="amounts" role="group" aria-label="Monthly amount">
+            <button type="button" class="amount" data-amount="10" data-href="https://buy.stripe.com/5kQ14n62q96vceFeG8bEA0p" data-day="About 33&cent; a day" aria-pressed="false">$10</button>
+            <button type="button" class="amount" data-amount="25" data-href="https://buy.stripe.com/00w14neyWciH3I9btWbEA0n" data-day="Less than $1 a day" aria-pressed="true">$25</button>
+            <button type="button" class="amount" data-amount="50" data-href="https://buy.stripe.com/eVq00j8ayeqP0vX0PibEA0q" data-day="Less than $2 a day" aria-pressed="false">$50</button>
+            <button type="button" class="amount" data-amount="100" data-href="https://buy.stripe.com/7sY7sLcqOeqPbaB7dGbEA0r" data-day="About $3 a day" aria-pressed="false">$100</button>
+          </div>
+          <p class="price"><span id="give-amount">$25</span> <small>/ month</small></p>
+          <p class="per-day" id="give-day">Less than $1 a day</p>
+          <ul>
+            <li>Funds training, recovery tools, and ongoing support</li>
+            <li>Cancel any time</li>
+          </ul>
+          <a class="btn" id="give-monthly-btn" href="https://buy.stripe.com/00w14neyWciH3I9btWbEA0n">Give $25 a month</a>
+        </div>
+
+        <div class="give__once" data-panel="once" hidden>
+          <p class="price">Any amount</p>
+          <p class="per-day">You choose the amount on the next page.</p>
+          <ul>
+            <li>Funds training, recovery tools, and ongoing support</li>
+            <li>One payment, nothing recurring</li>
+          </ul>
+          <a class="btn" href="https://donate.stripe.com/28EfZhcqO1E3emN0PibEA0o">Give a one-time gift</a>
+        </div>
+
         <p class="fine">Secure payment through Stripe. Operation Antifragile is a 501(c)(3) nonprofit, EIN 99-2773713. Gifts are tax-deductible to the extent allowed by law. Already a monthly supporter? <a href="https://billing.stripe.com/p/login/dRm9ATeyW2I72E569CbEA00">Manage your gift</a>.</p>
       </aside>
     </div>
@@ -143,7 +167,7 @@
     <div class="wrap">
       <h2>Be part of the mission</h2>
       <p>A monthly gift is the most useful kind. It lets us plan ahead and commit to people for the long haul.</p>
-      <a class="btn" href="https://buy.stripe.com/00w14neyWciH3I9btWbEA0n">Give $25 a month</a>
+      <a class="btn" href="#give">Choose your monthly gift</a>
     </div>
   </section>
 </main>
@@ -233,5 +257,33 @@
 })();
 </script>
 
+
+<script>
+(function () {
+  var card = document.getElementById('give');
+  if (!card) return;
+  var title = document.getElementById('give-title');
+  var amt = document.getElementById('give-amount');
+  var day = document.getElementById('give-day');
+  var btn = document.getElementById('give-monthly-btn');
+  card.querySelectorAll('.freq__opt').forEach(function (f) {
+    f.addEventListener('click', function () {
+      var mode = f.dataset.freq;
+      card.querySelectorAll('.freq__opt').forEach(function (o) { o.setAttribute('aria-pressed', o === f ? 'true' : 'false'); });
+      card.querySelectorAll('[data-panel]').forEach(function (p) { p.hidden = p.dataset.panel !== mode; });
+      title.textContent = mode === 'once' ? 'Give once' : 'Give monthly';
+    });
+  });
+  card.querySelectorAll('.amount').forEach(function (a) {
+    a.addEventListener('click', function () {
+      card.querySelectorAll('.amount').forEach(function (o) { o.setAttribute('aria-pressed', o === a ? 'true' : 'false'); });
+      amt.textContent = '$' + a.dataset.amount;
+      day.textContent = a.dataset.day;
+      btn.href = a.dataset.href;
+      btn.textContent = 'Give $' + a.dataset.amount + ' a month';
+    });
+  });
+})();
+</script>
 </body>
 </html>
