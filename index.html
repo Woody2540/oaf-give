@@ -48,13 +48,12 @@
 
         <div class="give__monthly" data-panel="monthly">
           <div class="amounts" role="group" aria-label="Monthly amount">
-            <button type="button" class="amount" data-amount="10" data-href="https://buy.stripe.com/5kQ14n62q96vceFeG8bEA0p" data-day="About 33&cent; a day" aria-pressed="false">$10</button>
-            <button type="button" class="amount" data-amount="25" data-href="https://buy.stripe.com/00w14neyWciH3I9btWbEA0n" data-day="Less than $1 a day" aria-pressed="true">$25</button>
-            <button type="button" class="amount" data-amount="50" data-href="https://buy.stripe.com/eVq00j8ayeqP0vX0PibEA0q" data-day="Less than $2 a day" aria-pressed="false">$50</button>
-            <button type="button" class="amount" data-amount="100" data-href="https://buy.stripe.com/7sY7sLcqOeqPbaB7dGbEA0r" data-day="About $3 a day" aria-pressed="false">$100</button>
+            <button type="button" class="amount" data-amount="10" data-href="https://buy.stripe.com/5kQ14n62q96vceFeG8bEA0p" aria-pressed="false">$10</button>
+            <button type="button" class="amount" data-amount="25" data-href="https://buy.stripe.com/00w14neyWciH3I9btWbEA0n" aria-pressed="true"><span class="amount__tag">Suggested</span>$25</button>
+            <button type="button" class="amount" data-amount="50" data-href="https://buy.stripe.com/eVq00j8ayeqP0vX0PibEA0q" aria-pressed="false">$50</button>
+            <button type="button" class="amount" data-amount="100" data-href="https://buy.stripe.com/7sY7sLcqOeqPbaB7dGbEA0r" aria-pressed="false">$100</button>
           </div>
           <p class="price"><span id="give-amount">$25</span> <small>/ month</small></p>
-          <p class="per-day" id="give-day">Less than $1 a day</p>
           <ul>
             <li>Funds training, recovery tools, and ongoing support</li>
             <li>Cancel any time</li>
@@ -69,13 +68,30 @@
             <li>Funds training, recovery tools, and ongoing support</li>
             <li>One payment, nothing recurring</li>
           </ul>
+          <p class="nudge">Could you do <button type="button" class="nudge__link" id="nudge-monthly" data-amount="10">$10 a month</button> instead? Monthly gifts let us commit to someone for the long haul.</p>
           <a class="btn" href="https://donate.stripe.com/28EfZhcqO1E3emN0PibEA0o">Give a one-time gift</a>
         </div>
+
+        <p class="assure">Your gift goes to a veteran or first responder who couldn't otherwise afford the help.</p>
 
         <p class="fine">Secure payment through Stripe. Operation Antifragile is a 501(c)(3) nonprofit, EIN 99-2773713. Gifts are tax-deductible to the extent allowed by law. Already a monthly supporter? <a href="https://billing.stripe.com/p/login/dRm9ATeyW2I72E569CbEA00">Manage your gift</a>.</p>
       </aside>
     </div>
   </div>
+
+  <section class="why" id="why">
+    <div class="wrap split">
+      <div>
+        <p class="eyebrow" style="color:var(--navy)">Why give</p>
+        <h2 style="font-size:clamp(1.6rem,3.2vw,2.25rem)">Why give to Operation Antifragile</h2>
+      </div>
+      <div class="why__body">
+        <p>We're small on purpose. OAF is led by Coach Matt Spaid, a Marine Corps combat veteran and former Fire Captain who has been coaching since 2012. After his own injuries and years of operational stress, he had to rebuild from the ground up. This program is what worked.</p>
+        <p>Not everyone who needs it can pay for it. Your gift covers coaching and sends equipment care packages, free, to veterans and first responders who can't afford them.</p>
+        <p>We're a registered 501(c)(3), EIN 99-2773713. Look us up before you give. We'd rather you check.</p>
+      </div>
+    </div>
+  </section>
 
   <section class="stories">
     <div class="wrap">
@@ -152,7 +168,6 @@
       <div>
         <p class="eyebrow" style="color:var(--navy)">Where your gift goes</p>
         <h2 style="font-size:clamp(1.6rem,3.2vw,2.25rem)">Support for people who would otherwise go without</h2>
-        <p>Not everyone who needs this can pay for it. Donations let Operation Antifragile cover costs for veterans and first responders who need support.</p>
       </div>
       <ul class="funds">
         <li><strong>Training services</strong>Coaching and programming, in person and remote.</li>
@@ -264,7 +279,6 @@
   if (!card) return;
   var title = document.getElementById('give-title');
   var amt = document.getElementById('give-amount');
-  var day = document.getElementById('give-day');
   var btn = document.getElementById('give-monthly-btn');
   card.querySelectorAll('.freq__opt').forEach(function (f) {
     f.addEventListener('click', function () {
@@ -278,11 +292,19 @@
     a.addEventListener('click', function () {
       card.querySelectorAll('.amount').forEach(function (o) { o.setAttribute('aria-pressed', o === a ? 'true' : 'false'); });
       amt.textContent = '$' + a.dataset.amount;
-      day.textContent = a.dataset.day;
       btn.href = a.dataset.href;
       btn.textContent = 'Give $' + a.dataset.amount + ' a month';
     });
   });
+  var nudge = document.getElementById('nudge-monthly');
+  if (nudge) {
+    nudge.addEventListener('click', function () {
+      card.querySelector('.freq__opt[data-freq="monthly"]').click();
+      var chip = card.querySelector('.amount[data-amount="' + nudge.dataset.amount + '"]');
+      if (chip) chip.click();
+      btn.focus();
+    });
+  }
 })();
 </script>
 </body>

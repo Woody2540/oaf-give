@@ -173,6 +173,44 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--gold); outline-
 .amount[aria-pressed="true"] { background: var(--gold); border-color: var(--gold); color: #000; }
 .freq__opt:focus-visible, .amount:focus-visible { outline: 3px solid var(--navy); outline-offset: 2px; }
 .give [hidden] { display: none !important; }
+.amounts { margin-top: 1.35rem; }
+.amount { position: relative; }
+.amount__tag {
+  position: absolute;
+  top: -0.8rem;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--navy);
+  color: #fff;
+  font-family: var(--font-body);
+  font-size: 0.5rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  line-height: 1;
+  padding: 0.2rem 0.3rem;
+  white-space: nowrap;
+}
+.assure { font-size: 0.9rem; font-weight: 600; margin: 0.85rem 0 0; }
+.nudge {
+  font-size: 0.9rem;
+  background: var(--paper-muted);
+  border-left: 4px solid var(--gold);
+  padding: 0.65rem 0.8rem;
+  margin: 0 0 1rem;
+}
+.nudge__link {
+  font: inherit;
+  font-weight: 700;
+  color: var(--navy);
+  background: none;
+  border: 0;
+  padding: 0;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.nudge__link:focus-visible { outline: 3px solid var(--navy); outline-offset: 2px; }
+.why__body p:last-child { margin-bottom: 0; }
 .btn {
   display: block;
   width: 100%;
@@ -412,6 +450,7 @@ footer p { margin: 0 0 0.4rem; }
 .more-link { text-align: center; margin-top: 1.5rem; font-weight: 600; }
 
 @media (max-width: 860px) {
+  .why .split { gap: 0.25rem; }
   .intro { grid-template-columns: 1fr; }
   .short--solo { margin-inline: auto; }
   .hero .wrap, .split { grid-template-columns: 1fr; gap: 2rem; }
