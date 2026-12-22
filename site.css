@@ -489,3 +489,34 @@ footer p { margin: 0 0 0.4rem; }
   .pillars { grid-template-columns: 1fr; }
   .wrap { width: min(1080px, 100% - 2rem); }
 }
+
+/* Sitelink pages */
+.bar__row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.bar__give { font-family: var(--font-heading); text-transform: uppercase; letter-spacing: 0.04em; text-decoration: none; background: var(--gold); color: #000; padding: 0.6rem 1.4rem; }
+.bar__give:hover { background: #fff; }
+.subhero { background: var(--navy); color: #fff; padding-block: clamp(2.5rem, 6vw, 4rem); }
+.subhero h1 { color: #fff; font-size: clamp(1.8rem, 4.4vw, 3rem); max-width: 48rem; }
+.subhero .lead { font-size: 1.1875rem; max-width: 38rem; margin: 0; }
+.h2--sub { font-size: clamp(1.35rem, 2.6vw, 1.75rem); }
+.quote { margin: 0; border-left: 4px solid var(--gold); padding-left: 1.25rem; font-size: 1.125rem; }
+.quote p { margin: 0; }
+.story { display: grid; grid-template-columns: 260px 1fr; gap: 2.5rem; align-items: center; padding-block: 2.25rem; border-bottom: 1px solid var(--line); }
+.story:first-child { padding-top: 0; }
+.story__body { max-width: 36rem; }
+.story h2, .detail h2 { font-size: clamp(1.35rem, 2.6vw, 1.75rem); }
+.detail { display: grid; grid-template-columns: 1fr 2fr; gap: 2rem; padding-block: 2rem; border-bottom: 1px solid var(--line); }
+.detail:first-child { padding-top: 0; }
+.detail:last-child { border-bottom: 0; padding-bottom: 0; }
+.ticks { list-style: none; margin: 0 0 1rem; padding: 0; }
+.ticks li { position: relative; padding-left: 1.5rem; margin-bottom: 0.45rem; }
+.ticks li::before { content: ""; position: absolute; left: 0; top: 0.55em; width: 0.6rem; height: 0.6rem; background: var(--gold); }
+.faq { max-width: 46rem; }
+.faq__item { padding-block: 1.4rem; border-bottom: 1px solid var(--line); }
+.faq__item:first-child { padding-top: 0; }
+.faq__item h2 { font-size: 1.15rem; margin-bottom: 0.5rem; }
+.faq__item p { margin: 0; }
+@media (max-width: 860px) {
+  .story, .detail { grid-template-columns: 1fr; gap: 1.25rem; }
+  .detail { gap: 0; }
+  .story .short { max-width: 300px; }
+}
