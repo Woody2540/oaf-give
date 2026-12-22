@@ -471,6 +471,10 @@ footer p { margin: 0 0 0.4rem; }
   .why .split { gap: 1.5rem; }
   .member__grid { grid-template-columns: 1fr; gap: 1.75rem; }
   .member__photo { max-width: 420px; }
+  .founder { display: block; }
+  .founder::after { content: ""; display: block; clear: both; }
+  .founder img { float: left; width: 44%; max-width: 180px; height: auto; aspect-ratio: 1 / 1; margin: 0.3rem 1rem 0.4rem 0; }
+  .founder blockquote p { font-size: 1rem; }
   .intro { grid-template-columns: 1fr; }
   .short--solo { margin-inline: auto; }
   .hero .wrap, .split { grid-template-columns: 1fr; gap: 2rem; }
