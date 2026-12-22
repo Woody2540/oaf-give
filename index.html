@@ -348,5 +348,21 @@
   }
 })();
 </script>
+
+<script>
+/* Tells Google Ads when someone clicks through to a Stripe gift page.
+   Once the "Give button click" conversion exists in Google Ads, put its
+   label in GIVE_CLICK_LABEL (the part after AW-16972691364/). */
+(function () {
+  var GIVE_CLICK_LABEL = '';
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('#give a.btn');
+    if (!a || !/^https:\/\/(buy|donate)\.stripe\.com\//.test(a.href)) return;
+    if (typeof gtag !== 'function') return;
+    gtag('event', 'give_button_click', { gift_type: a.id === 'give-monthly-btn' ? 'monthly' : 'one-time' });
+    if (GIVE_CLICK_LABEL) gtag('event', 'conversion', { send_to: 'AW-16972691364/' + GIVE_CLICK_LABEL });
+  });
+})();
+</script>
 </body>
 </html>
